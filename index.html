@@ -742,10 +742,23 @@
 
 <body>
 
-    <!-- OPENING ANIMATION -->
-    <div id="intro-screen">
-        <img src="images/logolumie.png" alt="LUMIE Skincare">
-    </div>
+<div id="intro-screen">
+    <img src="images/logolumie.png" alt="LUMIE Skincare">
+</div>
+
+<script>
+    window.addEventListener("load", function () {
+        setTimeout(function () {
+            const intro = document.getElementById("intro-screen");
+            intro.style.opacity = "0";
+
+            setTimeout(function () {
+                intro.style.display = "none";
+            }, 1000);
+
+        }, 2500);
+    });
+</script>
 
     <!-- NAVIGATION -->
     <nav>
