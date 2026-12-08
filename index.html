@@ -1,0 +1,1363 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover LUMIE Skincare, your daily skincare collection.">
+    <title>LUMIE Skincare | Glow with Confidence</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* =========================
+           1. GENERAL
+        ========================= */
+
+        :root {
+            --cream: #FAF5F0;
+            --ivory: #FFFDFC;
+            --rose: #C28E83;
+            --dark-rose: #986B63;
+            --soft-rose: #EBD8D1;
+            --beige: #E8DCD1;
+            --text: #80645D;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--cream);
+            color: var(--text);
+            font-family: 'EB Garamond', serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-rose);
+            font-weight: 500;
+        }
+
+        p {
+            font-size: 19px;
+            line-height: 1.8;
+            color: var(--text);
+        }
+
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* =========================
+           2. NAVIGATION
+        ========================= */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 38px;
+            padding: 22px 20px;
+            background: rgba(255, 253, 252, 0.96);
+            border-bottom: 1px solid #F0E5DF;
+            backdrop-filter: blur(12px);
+        }
+
+        nav a {
+            position: relative;
+            text-decoration: none;
+            color: var(--dark-rose);
+            font-size: 18px;
+            letter-spacing: 0.5px;
+            transition: 0.3s;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--rose);
+            transition: width 0.3s;
+        }
+
+        nav a:hover {
+            color: #D19D91;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* =========================
+           3. HOME
+        ========================= */
+
+        .hero {
+            min-height: 550px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 20px;
+            background:
+                linear-gradient(
+                    135deg,
+                    #F6E8E1,
+                    #FBF4EE,
+                    #EEDDD5
+                );
+            animation: fadeUp 1.2s ease both;
+        }
+
+        .hero-label {
+            font-size: 13px;
+            letter-spacing: 6px;
+            color: var(--rose);
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 7vw, 76px);
+            letter-spacing: 5px;
+            margin: 0 0 15px;
+        }
+
+        .hero .tagline {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            color: var(--dark-rose);
+            margin: 0 0 5px;
+        }
+
+        .hero p {
+            margin: 8px 0;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 38px;
+            background: var(--rose);
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            letter-spacing: 1px;
+            transition: 0.35s;
+        }
+
+        .hero-button:hover {
+            background: var(--dark-rose);
+            transform: translateY(-3px);
+        }
+
+        /* =========================
+           4. GENERAL SECTION
+        ========================= */
+
+        .content-section {
+            max-width: 1350px;
+            margin: 85px auto;
+            padding: 75px 65px;
+            background: var(--ivory);
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-heading span {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 5px;
+            color: var(--rose);
+        }
+
+        .section-heading h1 {
+            font-size: clamp(34px, 4vw, 48px);
+            margin: 17px 0;
+            letter-spacing: 1px;
+        }
+
+        .section-heading p {
+            font-size: 18px;
+        }
+
+        /* =========================
+           5. ABOUT
+        ========================= */
+
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 65px;
+            align-items: start;
+        }
+
+        .about-intro h2 {
+            font-size: 35px;
+            line-height: 1.4;
+            margin-top: 0;
+        }
+
+        .about-intro p {
+            font-size: 20px;
+        }
+
+        .about-values {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .value-card {
+            padding: 30px;
+            background: #F8EEE9;
+            border-left: 3px solid var(--rose);
+            transition: 0.35s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(150, 100, 90, 0.08);
+        }
+
+        .value-card span,
+        .detail-card span {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--rose);
+        }
+
+        .value-card h2,
+        .detail-card h2 {
+            font-size: 26px;
+            margin: 13px 0;
+        }
+
+        .value-card p,
+        .detail-card p {
+            font-size: 18px;
+            margin-bottom: 0;
+        }
+
+        .about-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .detail-card {
+            padding: 32px;
+            background: #F8EEE9;
+            border-top: 3px solid var(--rose);
+            transition: 0.35s;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* =========================
+           6. PRODUCTS
+        ========================= */
+
+        #produk {
+            background: #FFFAF7;
+        }
+
+        #produk .section-heading {
+            margin-bottom: 65px;
+        }
+
+        .product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 45px;
+    row-gap: 65px;
+}
+
+        .product-card {
+            min-width: 0;
+            padding: 0;
+            background: transparent;
+            border: none;
+            text-align: left;
+            transition: transform 0.35s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .product-card img {
+            display: block;
+            width: 100%;
+            height: 310px;
+            object-fit: cover;
+            background: #F1E4DD;
+            margin-bottom: 21px;
+        }
+
+        .product-card h2 {
+            font-size: 21px;
+            line-height: 1.4;
+            margin: 0 0 10px;
+        }
+
+        .product-card p {
+            font-size: 17px;
+            line-height: 1.6;
+            margin: 0 0 15px;
+            min-height: 54px;
+        }
+
+        .price {
+            padding-top: 13px;
+            border-top: 1px solid #EADBD4;
+            color: var(--dark-rose);
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            font-weight: 600;
+        }
+
+        /* =========================
+           7. PROMO
+        ========================= */
+
+        .promo-card {
+            padding: 65px 35px;
+            text-align: center;
+            background:
+                linear-gradient(
+                    135deg,
+                    #F4E5DF,
+                    #FBF2ED,
+                    #EEDDD5
+                );
+            border: 1px solid #EAD8D0;
+        }
+
+        .promo-highlight {
+            font-size: 13px;
+            letter-spacing: 5px;
+            color: var(--rose);
+        }
+
+        .promo-card h2 {
+            font-size: 38px;
+            margin: 20px 0;
+        }
+
+        .promo-card p {
+            max-width: 650px;
+            margin: 15px auto;
+        }
+
+        /* =========================
+           8. NEWS
+        ========================= */
+
+        
+/* NEWS */
+
+#news {
+    max-width: 1350px;
+    background: #FFFDFC;
+}
+
+.news-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 25px;
+    padding-bottom: 35px;
+    border-bottom: 1px solid #E8DCD5;
+    margin-bottom: 45px;
+}
+
+.news-label {
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #B78A7E;
+}
+
+.news-header h1 {
+    font-size: 46px;
+    margin: 15px 0 10px;
+}
+
+.news-header p {
+    margin: 0;
+    font-size: 18px;
+}
+
+.news-edition {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #A98B80;
+    white-space: nowrap;
+    padding-bottom: 8px;
+}
+
+.news-feature {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 45px;
+    align-items: center;
+    margin-bottom: 55px;
+}
+
+.news-feature-image img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    display: block;
+}
+
+.news-feature-content {
+    padding: 15px 10px;
+}
+
+.news-category {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #B78A7E;
+}
+
+.news-feature-content h2 {
+    font-size: 36px;
+    line-height: 1.4;
+    margin: 20px 0;
+}
+
+.news-feature-content p {
+    font-size: 19px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.news-date {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #A98B80;
+}
+
+.news-list {
+    border-top: 1px solid #E8DCD5;
+}
+
+.news-item {
+    display: grid;
+    grid-template-columns: 55px 1fr 110px;
+    gap: 20px;
+    align-items: center;
+    padding: 27px 5px;
+    border-bottom: 1px solid #E8DCD5;
+    transition: 0.3s;
+}
+
+.news-item:hover {
+    background: #FBF5F1;
+    padding-left: 15px;
+}
+
+.news-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: #C69B90;
+}
+
+.news-item h2 {
+    font-size: 23px;
+    margin: 9px 0;
+}
+
+.news-item p {
+    font-size: 17px;
+    margin: 0;
+}
+
+/* NEWS RESPONSIVE */
+
+@media (max-width: 700px) {
+    .news-header {
+        display: block;
+    }
+
+    .news-header h1 {
+        font-size: 35px;
+    }
+
+    .news-edition {
+        display: block;
+        margin-top: 20px;
+    }
+
+    .news-feature {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .news-feature-image img {
+        height: 250px;
+    }
+
+    .news-feature-content h2 {
+        font-size: 28px;
+    }
+
+    .news-item {
+        grid-template-columns: 35px 1fr;
+        gap: 12px;
+    }
+
+    .news-item .news-date {
+        grid-column: 2;
+    }
+}
+
+        /* =========================
+           9. CONTACT
+        ========================= */
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-layout h2 {
+            font-size: 31px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #E8D5CC;
+            background: #FFFDFC;
+            color: var(--text);
+            font-family: 'EB Garamond', serif;
+            font-size: 18px;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--rose);
+        }
+
+        .contact-form textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            padding: 15px;
+            border: none;
+            background: var(--rose);
+            color: white;
+            font-family: 'EB Garamond', serif;
+            font-size: 19px;
+            cursor: pointer;
+            transition: 0.35s;
+        }
+
+        .contact-form button:hover {
+            background: var(--dark-rose);
+        }
+
+        #form-message {
+            font-size: 17px;
+        }
+
+        /* =========================
+           10. FOOTER
+        ========================= */
+
+        footer {
+            padding: 50px 20px;
+            margin-top: 85px;
+            text-align: center;
+            background: #EEDDD5;
+        }
+
+        footer h2 {
+            font-size: 30px;
+            letter-spacing: 2px;
+        }
+
+        footer p {
+            font-size: 17px;
+        }
+
+        /* =========================
+           11. ANIMATIONS
+        ========================= */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        nav {
+            animation: fadeDown 1s ease both;
+        }
+
+        #tentang {
+            opacity: 0;
+        }
+
+        #tentang.about-animate {
+            animation: fadeUp 1.1s ease both;
+        }
+
+        #produk,
+        #promo,
+        #news,
+        #contact {
+            animation: fadeUp 1s ease both;
+        }
+
+        /* =========================
+           12. TABLET
+        ========================= */
+
+        @media (max-width: 1000px) {
+
+            .content-section {
+                padding: 55px 35px;
+                margin: 65px 20px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .product-card img {
+                height: 300px;
+            }
+
+            .about-layout {
+                gap: 35px;
+            }
+        }
+
+        /* =========================
+           13. MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            nav {
+                gap: 17px;
+                padding: 18px 10px;
+            }
+
+            nav a {
+                font-size: 16px;
+            }
+
+            .hero {
+                min-height: 430px;
+                padding: 75px 18px;
+            }
+
+            .hero h1 {
+                letter-spacing: 2px;
+            }
+
+            .hero .tagline {
+                font-size: 22px;
+            }
+
+            .content-section {
+                padding: 40px 22px;
+                margin: 45px 12px;
+            }
+
+            .section-heading {
+                margin-bottom: 40px;
+            }
+
+            .section-heading h1 {
+                font-size: 34px;
+            }
+
+            .about-layout,
+            .about-details,
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .about-layout {
+                gap: 25px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 35px 15px;
+            }
+
+            .product-card img {
+                height: 200px;
+            }
+
+            .product-card h2 {
+                font-size: 18px;
+            }
+
+            .product-card p {
+                font-size: 15px;
+                min-height: 65px;
+            }
+
+            .price {
+                font-size: 17px;
+            }
+
+            .promo-card {
+                padding: 40px 20px;
+            }
+
+            .promo-card h2 {
+                font-size: 29px;
+            }
+
+            .news-card {
+                padding: 25px;
+            }
+
+            .news-card h2 {
+                font-size: 24px;
+            }
+
+            .contact-layout {
+                gap: 25px;
+            }
+        }
+
+        /* =========================
+           14. REDUCED MOTION
+        ========================= */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#tentang">Tentang</a>
+    <a href="#produk">Produk</a>
+    <a href="#promo">Promo</a>
+    <a href="#news">News</a>
+    <a href="#contact">Contact Us</a>
+</nav>
+
+
+    <!-- HOME -->
+
+    <header id="home" class="hero">
+
+        <span class="hero-label">THE BEAUTY OF EVERYDAY CARE</span>
+
+        <h1>LUMIE SKINCARE</h1>
+
+        <p class="tagline">Glow with Confidence</p>
+
+        <p>Discover your natural beauty with LUMIE.</p>
+
+        <a href="#produk" class="hero-button">
+            Explore Products
+        </a>
+
+    </header>
+
+
+    <!-- ABOUT US -->
+
+    <section id="tentang" class="content-section">
+
+        <div class="section-heading">
+            <span>GET TO KNOW US</span>
+            <h1>ABOUT LUMIE</h1>
+        </div>
+
+        <div class="about-layout">
+
+            <div class="about-intro">
+
+                <h2>Beauty Begins With Confidence.</h2>
+
+                <p>
+                    LUMIE Skincare hadir untuk menemani perjalanan
+                    perawatan kulit dengan penuh percaya diri.
+                    Kami percaya bahwa perawatan kulit merupakan
+                    bagian dari perjalanan untuk menghargai diri sendiri.
+                </p>
+
+            </div>
+
+            <div class="about-values">
+
+                <div class="value-card">
+
+                    <span>01 — OUR VISION</span>
+
+                    <h2>Our Vision</h2>
+
+                    <p>
+                        Menjadi brand skincare terpercaya yang
+                        mendukung kepercayaan diri melalui
+                        perawatan kulit berkualitas.
+                    </p>
+
+                </div>
+
+                <div class="value-card">
+
+                    <span>02 — OUR MISSION</span>
+
+                    <h2>Our Mission</h2>
+
+                    <p>
+                        Menghadirkan produk perawatan kulit berkualitas,
+                        memberikan informasi yang jelas, serta
+                        mendukung kebutuhan perawatan sehari-hari.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="about-details">
+
+            <div class="detail-card">
+
+                <span>03 — COMPANY PROFILE</span>
+
+                <h2>Our Company</h2>
+
+                <p>
+                    LUMIE Skincare merupakan brand perawatan kulit
+                    yang mengusung konsep kecantikan alami dan
+                    kepercayaan diri. LUMIE hadir dengan berbagai
+                    pilihan produk skincare untuk mendukung
+                    perawatan kulit sehari-hari.
+                </p>
+
+            </div>
+
+            <div class="detail-card">
+
+                <span>04 — FOUNDER PROFILE</span>
+
+                <h2>Meet Our Founder</h2>
+
+                <p>
+                    LUMIE Skincare didirikan oleh
+                    <strong>Tety Afrilia Nengsi</strong>, yang memiliki
+                    ketertarikan terhadap dunia kecantikan dan
+                    perawatan kulit. Melalui LUMIE, pendiri ingin
+                    menghadirkan brand skincare yang mengutamakan
+                    kualitas dan kepercayaan diri.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCTS -->
+
+    <section id="produk" class="content-section">
+
+        <div class="section-heading">
+
+            <span>DISCOVER OUR COLLECTION</span>
+
+            <h1>OUR PRODUCTS</h1>
+
+            <p>Explore the LUMIE skincare collection.</p>
+
+        </div>
+
+        <div class="product-grid">
+
+            <div class="product-card">
+
+                <img src="images/facewash.jpeg" alt="Gentle Facial Wash">
+
+                <h2>Gentle Facial Wash</h2>
+
+                <p>
+                    Pembersih wajah untuk rutinitas
+                    perawatan kulit sehari-hari.
+                </p>
+
+                <div class="price">Rp45.000</div>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <img src="images/toner.jpeg" alt="Hydrating Toner">
+
+                <h2>Hydrating Toner</h2>
+
+                <p>
+                    Toner untuk membantu melengkapi
+                    perawatan kulit setelah mencuci wajah.
+                </p>
+
+                <div class="price">Rp55.000</div>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <img src="images/brightening.jpeg" alt="Brightening Serum">
+
+                <h2>Brightening Serum</h2>
+
+                <p>
+                    Serum untuk melengkapi
+                    rutinitas perawatan kulit.
+                </p>
+
+                <div class="price">Rp85.000</div>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <img src="images/moisturizer.jpeg" alt="Daily Moisturizer">
+
+                <h2>Daily Moisturizer</h2>
+
+                <p>
+                    Pelembap untuk membantu
+                    menjaga kelembapan kulit.
+                </p>
+
+                <div class="price">Rp70.000</div>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <img src="images/sunscreen.jpeg" alt="Daily Sunscreen">
+
+                <h2>Daily Sunscreen</h2>
+
+                <p>
+                    Perlindungan kulit dari
+                    paparan sinar matahari.
+                </p>
+
+                <div class="price">Rp65.000</div>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <img src="images/micellar.jpeg" alt="Micellar Cleansing Water">
+
+                <h2>Micellar Cleansing Water</h2>
+
+                <p>
+                    Pembersih wajah untuk membantu
+                    mengangkat kotoran dan sisa makeup.
+                </p>
+
+                <div class="price">Rp60.000</div>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <img src="images/nightcream.jpeg" alt="Night Cream">
+
+                <h2>Night Cream</h2>
+
+                <p>
+                    Krim malam untuk melengkapi
+                    perawatan kulit sebelum tidur.
+                </p>
+
+                <div class="price">Rp80.000</div>
+
+            </div>
+
+
+            <div class="product-card">
+
+                <img src="images/serum.jpeg" alt="Hydrating Serum">
+
+                <h2>Hydrating Serum</h2>
+
+                <p>
+                    Serum untuk membantu
+                    menjaga kelembapan kulit.
+                </p>
+
+                <div class="price">Rp90.000</div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROMO -->
+
+    <section id="promo" class="content-section">
+
+        <div class="section-heading">
+
+            <span>SPECIAL OFFER</span>
+
+            <h1>OUR PROMO</h1>
+
+        </div>
+
+        <div class="promo-card">
+
+            <p class="promo-highlight">SPECIAL PROMOTION</p>
+
+            <h2>Welcome to LUMIE!</h2>
+
+            <p>
+                Nikmati penawaran spesial untuk pembelian
+                produk pilihan LUMIE Skincare.
+            </p>
+
+            <p>
+                Informasi promo dan ketentuan pembelian
+                dapat diperbarui sesuai penawaran yang berlaku.
+            </p>
+
+        </div>
+
+    </section>
+
+
+ 
+
+
+<!-- NEWS -->
+
+<section id="news" class="content-section">
+
+    <div class="news-header">
+        <div>
+            <span class="news-label">LUMIE JOURNAL</span>
+            <h1>News & Updates</h1>
+            <p>Explore skincare knowledge, beauty insights, and the latest from LUMIE.</p>
+        </div>
+        <span class="news-edition">SKINCARE & BEAUTY</span>
+    </div>
+
+    <!-- FEATURED ARTICLE -->
+
+    <div class="news-feature">
+
+        <div class="news-feature-image">
+            <img src="images/brightening.jpeg" alt="LUMIE skincare collection">
+        </div>
+
+        <div class="news-feature-content">
+            <span class="news-category">SKINCARE GUIDE</span>
+
+            <h2>Building a Simple and Consistent Skincare Routine</h2>
+
+            <p>
+                A good skincare routine does not have to be complicated.
+                Understanding your skin's needs and choosing suitable
+                products are important steps toward maintaining healthy skin.
+            </p>
+
+            <span class="news-date">FEATURED ARTICLE</span>
+        </div>
+
+    </div>
+
+    <!-- LATEST ARTICLES -->
+
+    <div class="news-list">
+
+        <article class="news-item">
+            <span class="news-number">01</span>
+
+            <div>
+                <span class="news-category">SKINCARE EDUCATION</span>
+                <h2>Why Is Facial Cleansing Important?</h2>
+                <p>
+                    Learn why cleansing helps remove dirt, excess oil,
+                    and impurities accumulated throughout the day.
+                </p>
+            </div>
+
+            <span class="news-date">SKINCARE TIPS</span>
+        </article>
+
+        <article class="news-item">
+            <span class="news-number">02</span>
+
+            <div>
+                <span class="news-category">DAILY SKINCARE</span>
+                <h2>The Importance of Moisturizing Your Skin</h2>
+                <p>
+                    Discover how moisturizer supports the skin barrier
+                    and helps maintain skin hydration.
+                </p>
+            </div>
+
+            <span class="news-date">SKINCARE TIPS</span>
+        </article>
+
+        <article class="news-item">
+            <span class="news-number">03</span>
+
+            <div>
+                <span class="news-category">SUN PROTECTION</span>
+                <h2>Making Sunscreen Part of Your Daily Routine</h2>
+                <p>
+                    Understand the role of sunscreen in protecting
+                    your skin from ultraviolet radiation.
+                </p>
+            </div>
+
+            <span class="news-date">SKINCARE TIPS</span>
+        </article>
+
+        <article class="news-item">
+            <span class="news-number">04</span>
+
+            <div>
+                <span class="news-category">LUMIE COLLECTION</span>
+                <h2>Explore Your Everyday Skincare Essentials</h2>
+                <p>
+                    Get to know the LUMIE product collection and
+                    explore different options for your skincare routine.
+                </p>
+            </div>
+
+            <span class="news-date">PRODUCT UPDATE</span>
+        </article>
+
+    </div>
+
+</section>
+
+    <!-- CONTACT US -->
+
+    <section id="contact" class="content-section">
+
+        <div class="section-heading">
+
+            <span>WE WOULD LOVE TO HEAR FROM YOU</span>
+
+            <h1>CONTACT US</h1>
+
+        </div>
+
+        <div class="contact-layout">
+
+            <div>
+
+                <h2>Get in Touch</h2>
+
+                <p>
+                    Punya pertanyaan atau ingin mengetahui lebih
+                    lanjut tentang LUMIE Skincare?
+                    Silakan kirim pesan melalui formulir di samping.
+                </p>
+
+            </div>
+
+            <form class="contact-form" id="contactForm">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Your Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Your Email"
+                    required
+                >
+
+                <textarea
+                    id="message"
+                    placeholder="Your Message"
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Send Message
+                </button>
+
+                <p id="form-message"></p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>LUMIE SKINCARE</h2>
+
+        <p>Glow with Confidence</p>
+
+        <p>© 2026 LUMIE Skincare. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        /* CONTACT FORM */
+
+        const contactForm = document.getElementById("contactForm");
+
+        contactForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const message = document.getElementById("message").value.trim();
+
+            const formMessage = document.getElementById("form-message");
+
+            if (name === "" || email === "" || message === "") {
+
+                formMessage.textContent = "Please complete all fields.";
+
+                return;
+
+            }
+
+            formMessage.textContent =
+                "Thank you, " + name + "! Your message has been received.";
+
+            contactForm.reset();
+
+        });
+
+
+        /* ABOUT SCROLL ANIMATION */
+
+        const aboutSection = document.getElementById("tentang");
+
+        const aboutObserver = new IntersectionObserver((entries, observer) => {
+
+            entries.forEach((entry) => {
+
+                if (entry.isIntersecting) {
+
+                    aboutSection.classList.add("about-animate");
+
+                    observer.unobserve(aboutSection);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.15
+        });
+
+        aboutObserver.observe(aboutSection);
+
+    </script>
+
+</body>
+
+</html>
